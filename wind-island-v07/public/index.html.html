@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바람섬 탐험대</title>
+<style>
+:root{color-scheme:dark;--ink:#e9f1e9;--muted:#a8c5c4;--panel:#163841;--sea:#0e5362;--line:#31535b;--gold:#f5c875;--mint:#8ee4ba;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}*{box-sizing:border-box}body{margin:0;background:#0b292f;color:var(--ink);min-height:100dvh}button,select{font:inherit}button{color:inherit;background:#20444b;border:1px solid #46686b;border-radius:10px;padding:9px 13px;cursor:pointer;touch-action:manipulation;font-weight:650}button:hover{background:#31595d}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:3px solid var(--gold)}.primary{color:#192e2c;background:var(--gold);border-color:#ffe2a6;box-shadow:0 3px 0 #9e783f}.primary:hover{background:#ffe0a1}.subtle{background:transparent}.shell{max-width:1440px;margin:auto;padding:12px 18px;display:flex;flex-direction:column;gap:10px;min-height:100dvh}.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.brandmark{font-size:27px;border:1px solid #8ec9cd;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;color:var(--gold)}h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:.04em}.eyebrow{font-size:11px;letter-spacing:.16em;color:#9ec6c6;font-weight:700}.top-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.game{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:10px;flex:1;min-height:0}.board{border:1px solid #427582;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;background:#123b43;min-width:0}.hud{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:10px;border-bottom:1px solid #426875;background:#153942}.progress{min-width:100px}.progress small{color:var(--muted);font-size:11px}.progress strong{display:block;font-size:17px;white-space:nowrap}.bar{height:5px;background:#325963;border-radius:99px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--mint);transition:width .3s}.cards{display:flex;align-items:center;gap:6px}.terrain-card{width:89px;height:68px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid #e9e2bd;box-shadow:0 2px 0 #123033;color:#102c31;font-size:12px;font-weight:800;animation:flip .35s ease-out}.terrain-card svg{width:46px;height:38px}@keyframes flip{from{transform:rotateY(90deg);opacity:.2}to{transform:rotateY(0);opacity:1}}.plus{color:#c2e5df;font-size:20px}.turn-info{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}.turn-info b{display:block;color:var(--gold);font-size:17px}.map-wrap{position:relative;flex:1;min-height:390px;overflow:hidden;background:#0e5262}.map-wrap svg#map{width:100%;height:100%;position:absolute;inset:0;touch-action:none;user-select:none;cursor:grab}.map-tools{position:absolute;right:9px;top:9px;display:flex;flex-direction:column;gap:4px}.map-tools button{background:#123840e8;min-width:39px;padding:6px 9px;box-shadow:0 2px 4px #082d37}.map-tools button:last-child{font-size:11px}.hint{position:absolute;bottom:7px;left:9px;right:9px;text-align:center;pointer-events:none}.hint span{display:inline-block;padding:5px 10px;font-size:12px;border-radius:8px;background:#10323de9;color:#e2f5e8;box-shadow:0 1px 5px #062c3f}.land{stroke:#153e47;stroke-width:1.5;transition:filter .2s}.tile.valid .land{stroke:#ecde9f;stroke-width:2.4}.tile.selected .land{stroke:#fff4a8;stroke-width:3.5;filter:brightness(1.16)}.tile:hover .land{filter:brightness(1.08)}.tile.discovered .poi-circle{stroke:#c6ffcf;stroke-width:2.4;fill:#285b52}.route{stroke:#503c27;stroke-width:8;stroke-linecap:round;pointer-events:none}.route-inner{stroke:#ffe1a1;stroke-width:4.5;stroke-linecap:round;pointer-events:none}.draft{stroke:#c6ffdb;stroke-dasharray:7 3;stroke-width:5.5}.guess{stroke:#fff7b5;stroke-width:3;stroke-dasharray:3 5;opacity:.8}.select-link{stroke:#fff;stroke-width:4;stroke-dasharray:4 4}.foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:#143a42;min-height:56px}.foot small{font-size:11px;color:var(--muted)}.actions{display:flex;gap:6px;align-items:center}.actions button{white-space:nowrap}.side{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:13px}.score-panel{display:flex;justify-content:space-between;align-items:center}.score-panel h2{font-size:13px;color:var(--muted)}.score-value{font-size:38px;color:var(--gold);font-weight:850;line-height:1.1}.score-value small{font-size:13px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:6px;background:#254b50;padding:4px 8px;font-size:11px;color:#d5e7e0}.panel h3{font-size:13px;margin-bottom:8px;color:#f2dfb1}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin:7px 0}.item span:last-child{font-variant-numeric:tabular-nums;color:#c4e4d9}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px}.legend-entry{display:flex;align-items:center;gap:6px;font-size:11px;color:#d9e8e4}.legend-entry svg{width:25px;height:25px;border-radius:5px}.mission{font-size:12px;line-height:1.6;color:#d8e8df}.deck-summary{font-size:12px;line-height:1.7;color:var(--muted)}.deck-summary button{font-size:12px;padding:3px 8px}.note{font-size:11px;line-height:1.5;color:var(--muted)}.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:8;display:none;padding:10px 19px;border:1px solid #adf6c3;background:#1d503f;border-radius:12px;box-shadow:0 6px 25px #0c222c;font-weight:700;text-align:center;max-width:90vw}.toast.show{display:block;animation:rise .22s ease-out}@keyframes rise{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}dialog{color:var(--ink);background:#173c44;border:1px solid #6b9a9a;padding:22px;border-radius:15px;max-width:min(94vw,490px);width:100%;box-shadow:0 18px 80px #031c23}dialog::backdrop{background:#071b22c9}dialog h2{font-size:22px;color:var(--gold);margin-bottom:14px}dialog h3{font-size:15px;margin:15px 0 6px}dialog p,dialog li{font-size:13px;line-height:1.7}dialog .formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}select{background:#102f36;border:1px solid #597c7f;color:#e1ece7;padding:8px;border-radius:7px;max-width:60%}.dialog-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:18px;flex-wrap:wrap}.bigscore{color:var(--gold);font-size:48px;font-weight:850;margin:10px 0}.replay-control{display:flex;gap:6px;align-items:center}.replay-control input{min-width:50px;width:100%;accent-color:var(--gold)}.hide{display:none!important}.mobile-info{display:none}.site-footer{font-size:10px;color:#648e94;text-align:center}.round-popup{font-size:13px;color:#a3c9c6}.check{color:var(--mint)}
+@media(max-width:800px){.shell{padding:7px;gap:7px}.game{grid-template-columns:minmax(0,1fr) 202px;gap:6px}.panel{padding:9px}.side{gap:5px}.top h1{font-size:17px}.brandmark{height:33px;width:33px;font-size:20px}.top-actions button{padding:7px;font-size:12px}.hud{padding:5px 7px}.terrain-card{width:70px;height:55px}.terrain-card svg{height:30px}.progress strong{font-size:13px}.turn-info b{font-size:13px}.map-wrap{min-height:270px}.foot{padding:6px}.foot button{font-size:12px;padding:8px}.score-value{font-size:30px}.legend-entry{font-size:10px}}
+@media(max-width:620px) and (orientation:portrait){.game{display:flex;flex-direction:column}.map-wrap{min-height:365px;height:51dvh;flex:none}.side{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.side .panel:last-child{grid-column:1/-1}.brand .eyebrow{display:none}.top-actions button{font-size:11px}.foot{flex-wrap:wrap}.foot .actions{margin-left:auto}.site-footer{display:none}.map-tools button{min-width:34px}.hud .progress{min-width:76px}.turn-info{font-size:10px}.mobile-info{display:block}}
+@media(orientation:landscape) and (max-height:590px){.shell{height:100dvh;padding:4px 7px;gap:4px}.top{min-height:35px}.top h1{font-size:15px}.brandmark{width:30px;height:30px;font-size:18px}.brand .eyebrow,.site-footer{display:none}.game{min-height:0;flex:1;grid-template-columns:minmax(0,1fr) 208px}.hud{padding:3px 8px}.terrain-card{height:49px;width:65px;font-size:10px}.terrain-card svg{height:27px}.map-wrap{min-height:0;height:auto;flex:1}.foot{min-height:42px;padding:3px 6px}.panel{padding:8px}.side{overflow:auto}.score-value{font-size:27px}.legend-entry svg{width:20px;height:20px}.hint span{font-size:10px;padding:3px 8px}.map-tools button{padding:4px 7px}.top-actions button{font-size:11px;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.players-strip{display:flex;gap:6px;padding:6px 10px;background:#102f37;border-top:1px solid #36565b;overflow-x:auto}
+.player-chip{display:flex;align-items:center;gap:7px;flex:1;min-width:0;text-align:left;padding:5px 8px;background:#183d45;border:1px solid #355a60;border-radius:8px}
+.player-chip:disabled{opacity:1;cursor:default}.player-chip.selected-player{border-color:#f5c875;background:#23463d}.player-chip .avatar{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--pc);color:#16353b;font-size:16px;flex:none;font-weight:850}.player-chip .player-data{min-width:0;flex:1}.player-chip .player-name{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-chip .player-ready{font-size:10px;color:#aac5c5}.player-chip .player-score{font-variant-numeric:tabular-nums;color:var(--gold);font-size:15px;font-weight:800;white-space:nowrap}.player-chip .ready-on{color:#9cedb6}.rank-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:1px solid #36585d;padding:9px 3px}.rank-row strong{color:var(--gold);font-size:17px}.rank-row small{color:var(--muted);display:block;font-size:11px}.rank-num{font-weight:850;color:#c9e4db}.rank-row.winner .rank-num{color:var(--gold)}.ai-options{display:grid;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.ai-options .formrow{border:0;padding:3px 0}.result-selector{display:flex;gap:9px;align-items:center;justify-content:space-between;margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--line)}.result-selector label{font-size:13px;color:var(--muted)}.strategy-note{font-size:12px;color:#afc8c2;line-height:1.6;margin-top:9px}.map-owner{font-size:11px;font-weight:700;color:#f0d79d}.map-review{background:#22454c;border-color:#49696a}#replayDialog{position:fixed;inset:auto 10px 8px auto;max-width:min(92vw,330px);padding:13px;z-index:20}#replayDialog h2{font-size:16px;margin-bottom:6px}.replay-control{margin:7px 0}.replay-select{margin:9px 0;font-size:12px;display:flex;align-items:center;justify-content:space-between}
+@media(max-width:800px){.players-strip{padding:4px 6px;gap:4px}.player-chip{padding:4px 5px;gap:5px}.player-chip .avatar{width:22px;height:22px;font-size:13px}.player-chip .player-score{font-size:13px}.player-chip .player-name,.player-chip .player-ready{font-size:10px}}
+@media(max-width:420px) and (orientation:portrait){.player-chip .avatar{display:none}.player-chip{min-width:0;gap:3px}.player-chip .player-score{font-size:12px}.player-chip .player-name{font-size:10px}.player-chip .player-ready{font-size:9px}}
+@media(orientation:landscape) and (max-height:590px){.players-strip{padding:3px 5px}.player-chip{padding:3px 5px}.player-chip .avatar{width:20px;height:20px;font-size:12px}.player-chip .player-ready{font-size:9px}.player-chip .player-name{font-size:10px}.player-chip .player-score{font-size:12px}}
+
+#onlineBtn{background:#254e51;border-color:#80bea9;color:#d0f5df}#networkStatus{font-size:10px;color:#9ad6c9;white-space:nowrap}#networkStatus.offline{color:#ffb58e}.net-dialog{max-height:90dvh;overflow:auto;max-width: min(93vw,480px)}.net-dialog input[type=text],.net-dialog select{background:#12323a;color:#e8f4ee;border:1px solid #557779;border-radius:7px;padding:8px;min-width:0;max-width:62%;font:inherit}.net-dialog .formrow{gap:10px}.net-dialog h3{margin:12px 0 7px}.room-code{color:var(--gold);font-size:28px;letter-spacing:.15em;font-weight:800;font-variant-numeric:tabular-nums}.net-actions{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0;align-items:center}.net-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #46666b;font-size:13px}.net-row small{display:block;color:#a8c5c4}.net-row .state-ok{color:#98e7b5}.net-error{color:#ffc09c;font-size:12px;min-height:16px}.net-section{padding:11px 0;border-top:1px solid #48676b}.net-public{max-height:180px;overflow:auto}.lobby-summary{font-size:12px;color:#a8c5c4;margin:7px 0;line-height:1.55}.net-dialog .primary{min-height:35px}.net-dialog .net-note{font-size:12px;color:#adc7c6;line-height:1.55}.net-dialog select{width:100%}#netConfigDialog .formrow select{max-width:65%}.net-dialog label{font-size:13px}#lobbyButtons{position:sticky;bottom:0;background:#18383e;padding-top:8px}.room-list-empty{font-size:12px;color:#9ebbb9;padding:6px 0}
+@media(orientation:landscape) and (max-height:590px){.net-dialog{max-height:94dvh;padding:12px 15px}.net-dialog h2{font-size:18px}.net-dialog .formrow{padding:6px 0}.net-dialog .net-row{padding:6px 0}.net-dialog .room-code{font-size:23px}.net-dialog .dialog-actions{margin-top:9px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="brandmark">✦</div><div><div class="eyebrow">ISLAND FIELD NOTES</div><h1>바람섬 탐험대</h1></div></div><div class="top-actions"><span id="networkStatus">로컬</span><button id="onlineBtn">온라인 대전</button><button id="rulesBtn">게임 방법</button><button id="settingsBtn">설정</button><button id="newBtn">새 탐험</button><button id="resultsBtn" class="hide">결과</button></div></header>
+<main class="game">
+<section class="board">
+<div class="hud"><div class="progress"><small id="islandName">작은 바람섬</small><strong id="roundLabel"></strong><div class="bar"><i id="progressBar"></i></div></div><div id="cards" class="cards"></div><div class="turn-info"><span id="timerLabel">시간 제한 없음</span><b id="remaining"></b><span id="previous"></span></div></div>
+<div class="map-wrap"><svg id="map" aria-label="탐험 지도" role="img" viewBox="0 0 860 560"></svg><div class="map-tools"><button id="zoomIn" aria-label="확대">+</button><button id="zoomOut" aria-label="축소">−</button><button id="resetView">전체</button></div><div class="hint"><span id="hintText"></span></div></div>
+<div class="foot"><div><div id="moveLabel" class="pill"></div><small id="actionStatus"></small></div><div class="actions"><button id="undoBtn">되돌리기</button><button id="clearBtn">선택 초기화</button><button id="doneBtn" class="primary">턴 완료</button></div></div>
+<div id="playersStrip" class="players-strip" aria-label="참가자"></div>
+</section>
+<aside class="side"><section class="panel score-panel"><div><h2 id="scoreOwner">내 탐험 점수</h2><div class="score-value"><span id="score">0</span><small> 점</small></div></div><button id="scoreBtn">내역</button></section>
+<section class="panel"><h3>탐험 목표</h3><div id="mission" class="mission"></div><div id="portProgress"></div><div id="discoveryProgress"></div></section>
+<section class="panel"><h3>지도 범례</h3><div id="terrainLegend" class="legend"></div><div style="height:8px"></div><div id="poiLegend" class="legend"></div></section>
+<section class="panel"><h3>카드 기록</h3><div id="deckSummary" class="deck-summary"></div><button id="deckBtn">남은 지형별 카드</button></section>
+<section class="panel"><h3>도로 기록</h3><div id="roadSummary" class="note"></div></section>
+</aside>
+</main><div class="site-footer">독자 제작 탐험 게임 · 온라인 / AI 대전 · v0.7</div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<dialog id="newDialog"><h2>새로운 탐험 시작</h2><p>지도 크기와 탐험 길이를 선택하세요.</p><div class="formrow"><label for="size">섬 지도</label><select id="size"><option value="small">작은 바람섬</option><option value="large">큰 바람섬</option></select></div><div class="formrow"><label for="length">탐험 길이</label><select id="length"><option value="long">긴 탐험 (라운드당 20턴)</option><option value="standard">기본 (라운드당 16턴)</option></select></div><div class="formrow"><label for="limit">턴 제한 시간</label><select id="limit"><option value="0">제한 없음</option><option value="30">30초</option><option value="60">60초</option><option value="90">90초</option></select></div><div class="formrow"><label for="botCount">AI 상대 수</label><select id="botCount"><option value="0">없음 (혼자 연습)</option><option value="1">1명 (2인 대전)</option><option value="2" selected>2명 (3인 대전)</option><option value="3">3명 (4인 대전)</option></select></div><div id="botOptions" class="ai-options"><div class="formrow" id="botRow0"><label for="botLevel0">AI · 솔바람 ♣</label><select id="botLevel0"><option value="easy">초급</option><option value="normal" selected>중급</option><option value="hard">상급</option></select></div><div class="formrow" id="botRow1"><label for="botLevel1">AI · 물결 ◈</label><select id="botLevel1"><option value="easy">초급</option><option value="normal">중급</option><option value="hard" selected>상급</option></select></div><div class="formrow" id="botRow2"><label for="botLevel2">AI · 노을 ✦</label><select id="botLevel2"><option value="easy" selected>초급</option><option value="normal">중급</option><option value="hard">상급</option></select></div></div><p class="note" style="margin-top:8px">모든 참가자는 같은 지도·카드·탐험 목표를 받습니다. AI 지도는 게임 종료 후 공개됩니다.</p><p style="margin-top:10px;color:#a7c8c7">새 탐험을 시작하면 현재 탐험 기록을 대체합니다.</p><div class="dialog-actions"><button data-close="newDialog">취소</button><button class="primary" id="startBtn">탐험 시작</button></div></dialog>
+<dialog id="rulesDialog"><h2>게임 방법</h2><h3>1. 지형 확인</h3><p>공개된 지형 카드 두 장에 맞는 인접한 육각 칸을 차례대로 터치해 도로 하나를 건설합니다. 나침반 카드는 모든 지형과 맞습니다.</p><h3>2. 탐험 목표</h3><p>도로로 항구와 명소를 연결하면 명소에 표시된 점수를 얻습니다. 같은 기호의 항구끼리 연결하면 8점, 목표 명소 두 종류가 같은 연결망에 들어오면 6점을 얻습니다. 각 목표는 한 번만 인정됩니다.</p><h3>3. 보너스 &amp; 라운드</h3><p>새 명소 3곳을 발견할 때마다 지형 제한 없는 추가 도로 1개를 얻습니다. 추가 도로로 새 명소를 발견해도 같은 기준을 적용합니다. 라운드 종료 시 현재 항구와 연결된 명소 수만큼 탐험 기록 점수가 추가됩니다.</p><h3>4. 조작</h3><p>선택한 칸을 다시 누르면 선택이 취소됩니다. 현재 턴에 추가한 도로를 터치하거나 되돌리기를 눌러 취소할 수 있습니다. 턴 완료 후에는 확정됩니다. 두 손가락으로 확대·축소하거나 드래그해 이동할 수 있습니다. 가능한 도로가 없으면 턴을 완료하세요.</p><h3>5. AI 대전</h3><p>AI는 내 지도와 다음 지형 카드를 보지 않고 독립적으로 도로를 건설합니다. 모든 참가자는 같은 지형 조합을 받으며, 턴이 끝날 때 함께 다음 카드로 넘어갑니다. 대전 중에는 AI 총점과 완료 여부만 볼 수 있습니다.</p><div class="dialog-actions"><button data-close="rulesDialog">닫기</button></div></dialog>
+<dialog id="settingsDialog"><h2>개인 설정</h2><div class="formrow">효과음 <input id="sound" type="checkbox" aria-label="효과음"></div><div class="formrow">진동 <input id="vibration" type="checkbox" aria-label="진동"></div><div class="formrow">연결 가능 경로 강조 <input id="showHints" type="checkbox" aria-label="연결 가능 경로 강조" checked></div><div class="dialog-actions"><button data-close="settingsDialog" class="primary">닫기</button></div></dialog>
+<dialog id="scoreDialog"><h2>점수 상세</h2><div id="scoreDetails"></div><div class="dialog-actions"><button data-close="scoreDialog">닫기</button></div></dialog>
+<dialog id="deckDialog"><h2>남은 지형 카드</h2><div id="deckDetails"></div><div class="dialog-actions"><button data-close="deckDialog">닫기</button></div></dialog>
+<dialog id="roundDialog"><h2 id="roundTitle">라운드 완료</h2><p id="roundText"></p><div class="bigscore" id="roundScore"></div><div id="roundDetails"></div><p id="roundCountdown" class="note"></p><div class="dialog-actions"><button class="primary" id="nextRound">다음 라운드</button></div></dialog>
+<dialog id="resultDialog"><div class="eyebrow">EXPEDITION COMPLETE</div><h2>탐험 완료!</h2><div id="resultScore" class="bigscore"></div><div id="rankList"></div><div class="result-selector"><label for="resultSelect">자세한 점수</label><select id="resultSelect"></select></div><div id="resultDetails"></div><p id="strategyText" class="strategy-note"></p><div class="dialog-actions"><button id="replayBtn">다시보기</button><button id="reviewBtn">최종 지도 보기</button><button class="primary" id="againBtn">새 탐험</button></div></dialog>
+<dialog id="replayDialog"><h2>탐험 다시보기</h2><p id="replayLabel"></p><div class="replay-select"><label for="replayPlayer">지도 선택</label><select id="replayPlayer"></select></div><div class="replay-control"><button id="replayPrev">◀</button><input id="replayRange" type="range" min="0" value="0"><button id="replayNext">▶</button></div><div class="dialog-actions"><button id="replayPlay">자동 재생</button><button id="replayClose">종료</button></div></dialog>
+
+<dialog id="onlineDialog" class="net-dialog"><h2>온라인 탐험</h2><p class="net-note" id="onlineInfo">친구와 같은 서버에 접속해 방 번호로 함께 플레이하세요.</p>
+<div id="onlineEntry"><div class="formrow"><label for="netName">닉네임</label><input id="netName" type="text" maxlength="12" placeholder="탐험가" autocomplete="off"></div><div class="formrow"><label for="netCode">방 번호</label><input id="netCode" type="text" maxlength="6" placeholder="6자리" autocomplete="off" autocapitalize="characters"></div><div class="net-actions"><button id="netJoin" class="primary">방 입장</button><button id="netCreate">새 방 만들기</button><button id="netResume">이전 방 복귀</button></div><section class="net-section"><div class="net-row"><strong>공개방</strong><button id="netRefresh">새로고침</button></div><div id="publicRooms" class="net-public"></div></section></div>
+<div id="netActive" class="hide"><div class="net-actions"><button id="netCloseActive" class="primary">게임으로 돌아가기</button><button id="netDisconnect">로컬 연습으로 전환</button></div><p class="net-note">연결을 종료해도 진행 중인 방은 계속됩니다. 동일한 브라우저에서 이전 방 복귀를 누르면 돌아갈 수 있습니다.</p></div><p id="netError" class="net-error" role="status"></p><div class="dialog-actions"><button data-close="onlineDialog">닫기</button></div></dialog>
+<dialog id="netConfigDialog" class="net-dialog"><h2 id="netConfTitle">새 방 만들기</h2><div class="formrow"><label for="netSize">섬 지도</label><select id="netSize"><option value="small">작은 바람섬</option><option value="large">큰 바람섬</option></select></div><div class="formrow"><label for="netLength">탐험 길이</label><select id="netLength"><option value="long">긴 탐험 (20턴)</option><option value="standard">기본 (16턴)</option></select></div><div class="formrow"><label for="netLimit">턴 제한 시간</label><select id="netLimit"><option value="30">30초</option><option value="60" selected>60초</option><option value="90">90초</option></select></div><div class="formrow"><label for="netAiCount">AI 상대 수</label><select id="netAiCount"><option value="0">없음</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option></select></div><div id="netAiOptions"><div class="formrow" id="netAiRow0"><label for="netAiLevel0">솔바람</label><select id="netAiLevel0"><option value="easy">초급</option><option value="normal" selected>중급</option><option value="hard">상급</option></select></div><div class="formrow" id="netAiRow1"><label for="netAiLevel1">물결</label><select id="netAiLevel1"><option value="easy">초급</option><option value="normal">중급</option><option value="hard" selected>상급</option></select></div><div class="formrow" id="netAiRow2"><label for="netAiLevel2">노을</label><select id="netAiLevel2"><option value="easy" selected>초급</option><option value="normal">중급</option><option value="hard">상급</option></select></div></div><div class="formrow"><label for="netPublic">공개방으로 만들기</label><input id="netPublic" type="checkbox"></div><div class="dialog-actions"><button data-close="netConfigDialog">취소</button><button id="netConfSave" class="primary">방 만들기</button></div><p id="netConfError" class="net-error"></p></dialog>
+<dialog id="lobbyDialog" class="net-dialog"><h2>탐험 대기실</h2><div class="net-row"><div><small>방 번호</small><strong id="lobbyCode" class="room-code"></strong></div><button id="copyInvite">초대 링크 복사</button></div><p id="lobbyConfig" class="lobby-summary"></p><div id="lobbyRoster"></div><div id="lobbyButtons" class="net-actions"><button id="lobbyReady" class="primary">준비 완료</button><button id="lobbyStart">게임 시작</button><button id="lobbyEdit">방 설정</button><button id="lobbyLeave">나가기</button></div><p id="lobbyError" class="net-error"></p></dialog>
+<script id="engine">
+'use strict';
+const TERRAINS=['meadow','dune','ridge','lagoon'];
+const LANDMARKS=['lighthouse','waterfall','crystal','windmill','garden'];
+const T={meadow:{name:'초원',color:'#97ba77'},dune:{name:'모래언덕',color:'#e1c18b'},ridge:{name:'바위산',color:'#a2a9a1'},lagoon:{name:'물가',color:'#76b6bd'},wild:{name:'나침반',color:'#e5d9ac'}};
+const P={lighthouse:{name:'등대',points:3,color:'#eb775d'},waterfall:{name:'폭포',points:3,color:'#5d9edb'},crystal:{name:'수정굴',points:4,color:'#bb96d8'},windmill:{name:'풍차',points:4,color:'#e5b870'},garden:{name:'별빛정원',points:5,color:'#8ac7a3'}};
+const PORTS=[['북풍','◆','#edbf70'],['달빛','●','#d6c6ff'],['여울','▲','#abe5d5'],['새벽','✚','#ffbba6']];
+const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const edgeId=(a,b)=>[a,b].sort().join('|');
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function createMap(size){
+ const radius=size==='large'?5:4, r=rng(size==='large'?72911:49381), tiles=[], index={}; 
+ for(let q=-radius;q<=radius;q++)for(let s=-radius;s<=radius;s++){
+  let d=Math.max(Math.abs(q),Math.abs(s),Math.abs(q+s)); if(d>radius)continue;
+  if(d===radius && ((q===radius&&s===0)||(q===-radius&&s===0)||(s===radius&&q===0)||(s===-radius&&q===0)))continue;
+  let id=q+','+s,terrain=TERRAINS[Math.floor(r()*4)];let tile={id,q,r:s,terrain,x:Math.sqrt(3)*(q+s/2),y:1.5*s};tiles.push(tile);index[id]=tile;
+ }
+ let boundary=tiles.filter(t=>DIRS.some(([a,b])=>!index[(t.q+a)+','+(t.r+b)]));
+ boundary.sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));
+ let num=size==='large'?8:6, offset=size==='large'?2:1;
+ for(let i=0;i<num;i++){let t=boundary[(Math.floor(i*boundary.length/num)+offset)%boundary.length];t.port=i%(num/2)}
+ let candidates=shuffle(tiles.filter(t=>t.port===undefined&&Math.max(Math.abs(t.q),Math.abs(t.r),Math.abs(t.q+t.r))<radius),r);
+ let placed=[];const count=size==='large'?3:2;
+ for(let k=0;k<count;k++)for(let j=0;j<LANDMARKS.length;j++){
+  let n=candidates.findIndex(t=>!placed.some(o=>DIRS.some(([a,b])=>t.q===o.q+a&&t.r===o.r+b)));
+  if(n<0)n=0;let t=candidates.splice(n,1)[0];t.poi=LANDMARKS[j];placed.push(t);
+ }
+ let edges=[];for(let t of tiles)for(let [a,b] of DIRS){let neighbor=index[(t.q+a)+','+(t.r+b)];if(neighbor&&t.id<neighbor.id)edges.push({id:edgeId(t.id,neighbor.id),a:t.id,b:neighbor.id})}
+ return {size,tiles,index,edges,edgeMap:Object.fromEntries(edges.map(e=>[e.id,e])),ports:tiles.filter(t=>t.port!==undefined),pois:tiles.filter(t=>t.poi)};
+}
+function createDeck(length,seed){let counts=length==='long'?[12,10,8,6,4]:[9,8,7,5,3];return shuffle([...TERRAINS,'wild'].flatMap((id,i)=>Array(counts[i]).fill(id)),rng(seed))}
+function getScore(map,roads,mission,record=0){
+ let parent=Object.fromEntries(map.tiles.map(t=>[t.id,t.id]));
+ function find(a){while(parent[a]!==a){parent[a]=parent[parent[a]];a=parent[a]}return a}
+ for(let id of roads){let e=map.edgeMap[id];if(e)parent[find(e.a)]=find(e.b)}
+ const portRoots=new Set(map.ports.map(t=>find(t.id)));let discovered=map.pois.filter(t=>portRoots.has(find(t.id)));
+ let pairs=0; for(let i=0;i<PORTS.length;i++){let pair=map.ports.filter(t=>t.port===i);if(pair.length===2&&find(pair[0].id)===find(pair[1].id))pairs++}
+ let goals=map.pois.filter(t=>t.poi===mission[0]),targets=map.pois.filter(t=>t.poi===mission[1]);let contract=goals.some(a=>targets.some(b=>find(a.id)===find(b.id)))?6:0;
+ let landmark=discovered.reduce((s,t)=>s+P[t.poi].points,0);
+ return {landmark,pairs:pairs*8,contract,record,total:landmark+pairs*8+contract+record,discovered:discovered.map(t=>t.id),pairCount:pairs};
+}
+function newGame(size='small',length='long',limit=0,seed=Date.now()>>>0){let mission=shuffle(LANDMARKS,rng(seed^12345)).slice(0,2);return {version:6,size,length,limit,seed,mission,round:1,turn:0,rounds:size==='large'?3:2,committed:[],draft:[],record:0,history:[],deck:createDeck(length,seed),prev:[],phase:'play'}}
+function currentCards(g){return g.deck.slice(g.turn*2,g.turn*2+2)}
+function matching(t,u,cards){const m=(x,y)=>y==='wild'||x===y;return cards.length===2&&((m(t,cards[0])&&m(u,cards[1]))||(m(t,cards[1])&&m(u,cards[0])))}
+function allRoads(g){return g.committed.concat(g.draft)}
+function bonusCount(n){return Math.floor(n/3)}
+function getMoves(g,map){
+ if(g.phase!=='play')return {kind:'closed',legal:[],bonus:0};let used=new Set(allRoads(g)),start=getScore(map,g.committed,g.mission,g.record),now=getScore(map,allRoads(g),g.mission,g.record);
+ let bonus=bonusCount(now.discovered.length)-bonusCount(start.discovered.length)-Math.max(0,g.draft.length-1);
+ if(g.draft.length&&bonus<=0)return {kind:'done',legal:[],bonus:0};
+ let kind=g.draft.length?'bonus':'regular';let cards=currentCards(g);
+ return {kind,bonus:Math.max(0,bonus),legal:map.edges.filter(e=>!used.has(e.id)&&(kind==='bonus'||matching(map.index[e.a].terrain,map.index[e.b].terrain,cards)))}
+}
+function addRoad(g,map,id){if(!getMoves(g,map).legal.some(e=>e.id===id))return false;g.draft.push(id);return true}
+function undoRoad(g,id){let i=id===undefined?g.draft.length-1:g.draft.indexOf(id);if(i<0)return false;g.draft.splice(i);return true}
+function finishTurn(g,map){
+ if(g.phase!=='play')return false;g.committed.push(...g.draft);g.draft=[];g.prev=currentCards(g);g.turn++;
+ if(g.turn===g.deck.length/2){g.record+=getScore(map,g.committed,g.mission).discovered.length;g.phase=g.round===g.rounds?'finished':'round'}
+ g.history.push({round:g.round,turn:g.turn,roads:g.committed.slice(),cards:g.prev.slice(),record:g.record,score:getScore(map,g.committed,g.mission,g.record).total});return true
+}
+function advanceRound(g){if(g.phase!=='round')return false;g.round++;g.turn=0;g.deck=createDeck(g.length,(g.seed+g.round*15731)>>>0);g.phase='play';return true}
+
+const BOT_INFO=[
+ {name:'솔바람',avatar:'♣',color:'#a9d9a0'},
+ {name:'물결',avatar:'◈',color:'#8ccce4'},
+ {name:'노을',avatar:'✦',color:'#f1b39a'}
+];
+const LEVELS={easy:'초급',normal:'중급',hard:'상급'};
+function createMatch(size='small',length='long',limit=0,seed=Date.now()>>>0,levels=['normal','hard']){
+ const game=newGame(size,length,limit,seed);
+ game.bots=levels.slice(0,3).map((level,i)=>({id:'ai'+i,level:LEVELS[level]?level:'normal',state:newGame(size,length,0,seed),ready:false}));
+ return game;
+}
+function participantList(game){
+ return [{id:'me',name:'나',avatar:'✦',color:'#f5c875',level:null,state:game,ready:false},...(game.bots||[]).map((b,i)=>({...BOT_INFO[i],id:b.id,level:b.level,state:b.state,ready:b.ready}))];
+}
+function phaseAligned(game,bot){
+ const s=bot.state;return s.phase===game.phase&&s.round===game.round&&s.turn===game.turn&&s.history.length===game.history.length&&s.prev.join(',')===game.prev.join(',')&&s.deck.join(',')===game.deck.join(',')&&s.mission.join(',')===game.mission.join(',');
+}
+function aiPotential(map,roads,mission,level){
+ // Distances count the number of not-yet-built links; confirmed roads cost zero.
+ // It uses only the bot's own roads and the current public objectives.
+ const tiles=map.tiles, idx=Object.fromEntries(tiles.map((t,i)=>[t.id,i])), n=tiles.length, used=new Set(roads), adj=Array.from({length:n},()=>[]);
+ for(const e of map.edges){let a=idx[e.a],b=idx[e.b],w=used.has(e.id)?0:1;adj[a].push([b,w]);adj[b].push([a,w])}
+ const rows={};
+ for(const tile of [...map.ports,...map.pois]){
+  let d=Array(n).fill(Infinity),active=Array(n).fill(false),queue=[idx[tile.id]];d[queue[0]]=0;active[queue[0]]=true;
+  for(let k=0;k<queue.length;k++){const u=queue[k];active[u]=false;for(let [v,w] of adj[u])if(d[u]+w<d[v]){d[v]=d[u]+w;if(!active[v]){active[v]=true;queue.push(v)}}}
+  rows[tile.id]=d;
+ }
+ const tasks=[];
+ for(const t of map.pois)tasks.push({pairs:map.ports.map(p=>[t.id,p.id]),value:P[t.poi].points+(level==='hard'?2:0),kind:'poi'});
+ for(let i=0;i<PORTS.length;i++){const ports=map.ports.filter(t=>t.port===i);if(ports.length===2)tasks.push({pairs:[[ports[0].id,ports[1].id]],value:8,kind:'port'})}
+ tasks.push({pairs:map.pois.filter(t=>t.poi===mission[0]).flatMap(a=>map.pois.filter(t=>t.poi===mission[1]).map(b=>[a.id,b.id])),value:6,kind:'contract'});
+ for(let task of tasks)task.old=Math.min(...task.pairs.map(([x,y])=>rows[x][idx[y]]));
+ const weight=d=>d===0?1:1/Math.pow(1+d,level==='hard'?1.35:2.1);
+ return edge=>{
+  let a=idx[edge.a],b=idx[edge.b],gain=0,immediate=0,found=0;
+  for(let task of tasks){
+   if(task.old===0)continue;
+   let best=task.old;
+   for(let [x,y] of task.pairs){const X=rows[x],Y=rows[y];best=Math.min(best,X[a]+Y[b],X[b]+Y[a])}
+   if(best===0){immediate+=task.value;if(task.kind==='poi')found++}
+   if(best<task.old)gain+=task.value*(weight(best)-weight(task.old))
+  }
+  return {gain,immediate,found};
+ };
+}
+function pickBotRoad(s,map,level,random){
+ const legal=getMoves(s,map).legal;
+ if(!legal.length)return null;
+ const roads=allRoads(s);
+ const evalEdge=aiPotential(map,roads,s.mission,level);
+ // Beginner examines few possible routes; intermediate examines a subset;
+ // expert considers every legal move and values future connections.
+ let choices=level==='easy'?shuffle(legal,random).slice(0,5):level==='normal'?shuffle(legal,random).slice(0,Math.min(30,legal.length)):legal;
+ let best=null,bestValue=-Infinity;
+ for(let e of choices){let v=evalEdge(e);let value;
+  if(level==='easy')value=v.immediate*.65+v.gain*.45+random()*2.3;
+  else if(level==='normal')value=v.gain*1.8+v.immediate*.35+random()*.55;
+  else value=v.gain*2.6+v.immediate*.25+v.found*.4+random()*.025;
+  if(value>bestValue){best=e;bestValue=value}
+ }
+ return best;
+}
+function planBot(game,map,bot){
+ if(game.phase!=='play'||bot.ready||!phaseAligned(game,bot))return false;
+ let s=bot.state,random=rng((game.seed^((Number(bot.id.slice(2))+1)*0x9E3779B9)^(game.round*104729)^(game.turn*8191))>>>0);
+ s.draft=[];let cap=map.edges.length;
+ while(cap--){let edge=pickBotRoad(s,map,bot.level,random);if(!edge)break;if(!addRoad(s,map,edge.id))throw Error('AI illegal link')}
+ bot.ready=true;return true
+}
+function finishMatchTurn(game,map){
+ if(game.phase!=='play')return false;
+ const bots=game.bots||[];
+ if(bots.some(b=>!phaseAligned(game,b)))throw Error('AI turn synchronization');
+ for(let bot of bots)if(!bot.ready)planBot(game,map,bot);
+ for(let bot of bots){if(!finishTurn(bot.state,map))throw Error('AI turn failed');bot.ready=false}
+ if(!finishTurn(game,map))throw Error('player turn failed');
+ if(bots.some(b=>!phaseAligned(game,b)))throw Error('AI post-turn synchronization');
+ return true;
+}
+function advanceMatchRound(game){
+ if(game.phase!=='round')return false;
+ for(let bot of game.bots||[]){if(!phaseAligned(game,bot))throw Error('AI round synchronization');advanceRound(bot.state);bot.ready=false;}
+ return advanceRound(game);
+}
+function rankMatch(game,map){
+ const p=participantList(game).map(p=>({...p,score:getScore(map,p.state.committed,p.state.mission,p.state.record)})).sort((a,b)=>b.score.total-a.score.total);
+ p.forEach((x,i)=>x.rank=i&&p[i-1].score.total===x.score.total?p[i-1].rank:i+1);
+ return p;
+}
+function validateMatch(game,map){
+ if(game.version!==6||!Array.isArray(game.bots)||game.bots.length>3)throw Error('save version');
+ const states=participantList(game);
+ for(let p of states){let s=p.state,roads=allRoads(s);if(!Array.isArray(s.history)||!Array.isArray(s.deck)||new Set(roads).size!==roads.length||!roads.every(x=>map.edgeMap[x]))throw Error('invalid saved roads');}
+ for(let [i,b] of game.bots.entries())if(b.id!=='ai'+i||!LEVELS[b.level]||!phaseAligned(game,b))throw Error('invalid saved AI');
+ return true
+}
+function validateMap(map){
+ let seen=new Set(),visited=new Set([map.tiles[0].id]),queue=[map.tiles[0].id];
+ for(let t of map.tiles){if(seen.has(t.id)||!TERRAINS.includes(t.terrain)||!Number.isFinite(t.x+t.y)||(t.poi&&t.port!==undefined))throw Error('invalid tile');seen.add(t.id)}
+ let edgeSet=new Set();
+ for(let e of map.edges){if(edgeSet.has(e.id)||!map.index[e.a]||!map.index[e.b]||!DIRS.some(([a,b])=>map.index[e.a].q+a===map.index[e.b].q&&map.index[e.a].r+b===map.index[e.b].r))throw Error('invalid edge');edgeSet.add(e.id)}
+ for(let i=0;i<queue.length;i++){for(let e of map.edges)if(e.a===queue[i]||e.b===queue[i]){let b=e.a===queue[i]?e.b:e.a;if(!visited.has(b)){visited.add(b);queue.push(b)}}}
+ if(visited.size!==map.tiles.length)throw Error('disconnected map');
+ for(let i=0;i<map.ports.length/2;i++){if(map.ports.filter(t=>t.port===i).length!==2)throw Error('invalid ports')}
+ return true
+}
+</script>
+<script id="ui">
+const $=id=>document.getElementById(id);
+const art={
+ meadow:'<path d="M-19 9 Q-6 -5 6 5 T20 4" fill="none" stroke="#598f5f" stroke-width="4"/><path d="M-12 7v-13m0 6 -6 -5m6 5 6 -8M13 7v-10m0 4 -5 -5" stroke="#376a4a" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="3" cy="-9" r="2.4" fill="#f6dc83"/>',
+ dune:'<path d="M-20 8 Q-13 -8 -2 1 Q8 -9 20 6 L20 12H-20Z" fill="#bc935d"/><path d="M-18 4 Q-10 -5 -3 0M1 3 Q10 -5 18 2" fill="none" stroke="#f8e3b9" stroke-width="2.4"/><circle cx="11" cy="-9" r="4" fill="#f4d475"/>',
+ ridge:'<path d="M-22 10 -9 -12 2 2 11 -8 22 10Z" fill="#657b81" stroke="#55676e" stroke-width="1"/><path d="M-14 -4 -9 -12 -4 -4 -9 -6Z M6 -2 11 -8 15 -2 11 -4Z" fill="#ecf1dd"/>',
+ lagoon:'<path d="M-20 -5q6 -5 12 0t12 0t12 0M-20 4q6 -5 12 0t12 0t12 0M-14 12q6 -5 12 0t12 0" fill="none" stroke="#e5faf0" stroke-width="2.6" stroke-linecap="round"/><path d="M15 6v-13m0 5 -4 -5m4 5 4 -7" stroke="#387e77" stroke-width="2" fill="none"/>',
+ wild:'<circle r="15" fill="#304d57" stroke="#fff6d0" stroke-width="1.6"/><path d="M0 -13 5 -2 0 13 -5 2Z" fill="#fae0a0"/><path d="M0 -13 5 -2 0 0 -5 2Z" fill="#d26d59"/><circle r="2" fill="#fef5dc"/>',
+ lighthouse:'<path d="M-7 10 -4 -7 4 -7 7 10Z" fill="#fff0cf" stroke="#563931" stroke-width="1"/><path d="M-5 -4H5L6 1H-6Z M-7 7H7V10H-7Z" fill="#c95f58"/><path d="M-7 -8 0 -13 7 -8Z" fill="#d15f55"/><rect x="-4" y="-8" width="8" height="5" fill="#ffdf7c"/><path d="M-6 -6 -14 -9M6 -6 14 -9" stroke="#ffdf88" stroke-width="2"/>',
+ waterfall:'<path d="M-13 -7 -10 -12 5 -11 7 0 13 5 10 10H-13Z" fill="#637d8b"/><path d="M-5 -10H3V3Q4 7 10 7H-8Q-2 5 -2 2V-8Z" fill="#c0edff"/><path d="M-4 -9V2M1 -8V3" stroke="#5bafd4" stroke-width="1.4"/><path d="M-12 10Q-4 5 12 10" fill="none" stroke="#d6f5f7" stroke-width="2"/>',
+ crystal:'<path d="M-13 8 -9 -4 -4 1 0 -13 8 -6 13 8Z" fill="#9d70cc" stroke="#513d70" stroke-width="1.2"/><path d="M0 -13 2 8 8 -6ZM-9 -4 -4 8 -4 1" fill="#e3c7ff"/><path d="M-15 9H15" stroke="#e7caef" stroke-width="2"/>',
+ windmill:'<path d="M-6 13 -4 -1 4 -1 6 13Z" fill="#f5d7a4" stroke="#795845" stroke-width="1"/><circle cy="-4" r="3" fill="#88603a"/><path d="M0 -4 -2 -15 3 -15 3 -5M0 -4 11 -6 11 -1 1 -1M0 -4 2 7 -3 7 -3 -3M0 -4 -11 -2 -11 -7 -1 -7" fill="#fdf0c8" stroke="#8c6743" stroke-width=".8"/>',
+ garden:'<path d="M-10 11v-10m0 8 -4 -4m4 2 5 -5M9 11V0m0 8 -4 -4m4 1 4 -4" stroke="#baf0b0" stroke-width="2" fill="none"/><path d="M0 -13 3 -5 11 -5 5 0 7 8 0 4 -7 8 -5 0 -11 -5 -3 -5Z" fill="#f8e38d" stroke="#887748" stroke-width="1"/>'
+};
+const icon=(id,scale=1)=>'<svg viewBox="-24 -20 48 40" aria-hidden="true"><g transform="scale('+scale+')">'+art[id]+'</g></svg>';
+const pointsHex=Array.from({length:6},(_,i)=>{let a=(60*i-90)*Math.PI/180;return (Math.cos(a)*31.5).toFixed(2)+','+(Math.sin(a)*31.5).toFixed(2)}).join(' ');
+const STORAGE='wind-island-v07-local';const SESSION='wind-island-v07-session';let net={session:null,snapshot:null,busy:false,connected:false,polling:false,epoch:0,offset:0};let settings={sound:false,vibration:false,showHints:true};let g,map,chosen=null,view={x:0,y:0,w:860,h:560},deadline=0,timerTick=null,toastTimer=null,replayIndex=null,replayTimer=null,replayMode=false,viewPlayer="me",botTimers=[],roundDeadline=0;
+try{Object.assign(settings,JSON.parse(localStorage.getItem(STORAGE+'-settings')||'{}'))}catch{}
+function save(){try{if(!onlineActive())localStorage.setItem(STORAGE,JSON.stringify({g,deadline,roundDeadline}));localStorage.setItem(STORAGE+'-settings',JSON.stringify(settings))}catch{}}
+function setTimer(){deadline=g.limit&&g.phase==='play'?Date.now()+g.limit*1000:0;roundDeadline=g.phase==='round'?Date.now()+30000:0;save()}
+function restore(){
+ try{let x=JSON.parse(localStorage.getItem(STORAGE)||'null');if(x?.g?.version===6){let m=createMap(x.g.size);validateMap(m);validateMatch(x.g,m);g=x.g;map=m;deadline=x.deadline||0;roundDeadline=x.roundDeadline||0;return}}catch{}
+ g=createMatch();map=createMap(g.size);validateMap(map);setTimer()
+}
+
+function participants(){return onlineActive()?net.snapshot.players:participantList(g)}
+function viewed(){return participants().find(p=>p.id===viewPlayer)||participants()[0]}
+function viewingState(){return viewed().state}
+function viewedRoads(){let s=viewingState();return replayMode?(replayIndex===0?[]:s.history[replayIndex-1]?.roads||[]):allRoads(s)}
+function viewedRecord(){let s=viewingState();return replayMode?(replayIndex?s.history[replayIndex-1]?.record||0:0):s.record}
+function viewedScore(){let s=viewingState();return getScore(map,viewedRoads(),s.mission,viewedRecord())}
+function playerOptions(){return participants().map(p=>'<option value="'+p.id+'">'+p.name+(p.level?' ('+LEVELS[p.level]+')':'')+'</option>').join('')}
+function setViewed(id){if(g.phase!=='finished'||!participants().some(p=>p.id===id))return;viewPlayer=id;chosen=null;render()}
+function renderPlayers(){
+ const finished=g.phase==='finished';
+ $('playersStrip').innerHTML=participants().map(p=>{
+  let s=p.state, h=replayMode&&replayIndex?s?.history[replayIndex-1]:null;
+  let sc=replayMode?(h?.score||0):onlineActive()?p.total:getScore(map,allRoads(s),s.mission,s.record).total;
+  let status=replayMode?'기록 '+replayIndex:finished?'지도 보기':g.phase==='round'?'정산 완료':p.id==='me'?'탐험 중':p.ready?'완료':'탐험 중';
+  if(onlineActive()&&!finished&&!replayMode)status=!p.connected?'접속 끊김':g.phase==='round'?p.ready?'준비 완료':'정산 중':p.ready?'완료':'탐험 중';let canView=finished;
+  return '<button class="player-chip '+(p.id===viewPlayer?'selected-player':'')+'" data-player="'+p.id+'" '+(canView?'':'disabled')+' style="--pc:'+p.color+'"><span class="avatar">'+p.avatar+'</span><span class="player-data"><span class="player-name">'+p.name+(p.level?' · '+LEVELS[p.level]:'')+'</span><span class="player-ready '+(p.ready?'ready-on':'')+'">'+status+'</span></span><span class="player-score">'+sc+'점</span></button>'
+ }).join('');
+ for(let b of $('playersStrip').querySelectorAll('[data-player]'))b.onclick=()=>{setViewed(b.dataset.player);if(replayMode){$('replayPlayer').value=viewPlayer;replayRender()}}
+}
+function cancelBots(){for(let t of botTimers)clearTimeout(t);botTimers=[]}
+function scheduleBots(){
+ cancelBots();if(g.phase!=='play'||onlineActive())return;
+ const match=g,turn=g.turn,round=g.round;
+ (g.bots||[]).forEach((b,i)=>{if(!b.ready)botTimers.push(setTimeout(()=>{
+  if(g!==match||g.phase!=='play'||g.round!==round||g.turn!==turn)return;
+  planBot(g,map,b);renderPlayers();save()
+ },(b.level==='easy'?200:b.level==='normal'?400:650)+i*140))})
+}
+function syncBotOptions(){
+ let n=Number($('botCount').value);$('botOptions').classList.toggle('hide',n===0);
+ for(let i=0;i<3;i++)$('botRow'+i).classList.toggle('hide',i>=n);
+}
+function openNew(){
+ $('botCount').value=String((g.bots||[]).length);
+ (g.bots||[]).forEach((b,i)=>$('botLevel'+i).value=b.level);
+ syncBotOptions();openDialog('newDialog')
+}
+function scoreRows(sc){return [['명소 발견',sc.landmark],['항구 연결',sc.pairs],['탐험 계약',sc.contract],['라운드 기록',sc.record],['합계',sc.total]].map(([a,b])=>'<div class="item"><span>'+a+'</span><strong>'+b+'점</strong></div>').join('')}
+function notify(msg,success=false){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200);if(success){if(settings.vibration&&navigator.vibrate)navigator.vibrate(45);if(settings.sound)try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.setValueAtTime(540,a.currentTime);o.frequency.exponentialRampToValueAtTime(820,a.currentTime+.12);v.gain.setValueAtTime(.07,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+.18);o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+.19);o.onended=()=>a.close()}catch{}}}
+function tileXY(t){let scale=map.size==='large'?27:33;return [430+t.x*scale,280+t.y*scale]}
+function roadLine(e,css){let [x1,y1]=tileXY(map.index[e.a]),[x2,y2]=tileXY(map.index[e.b]);return '<line class="'+css+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'}
+function background(){
+ let waves='';for(let y=22;y<560;y+=46)for(let x=24;x<860;x+=67){let off=(y%3)*10;waves+='<path d="M'+(x+off)+' '+y+' q7 -3 14 0t14 0" stroke="#8cc5ca" opacity=".15" fill="none" stroke-width="1.6"/>'}
+ return '<defs><radialGradient id="sea"><stop stop-color="#3794a0"/><stop offset="1" stop-color="#0b4a63"/></radialGradient><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#f1f3c3" opacity=".17"/></pattern><filter id="islandShadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#092c35" flood-opacity=".5"/></filter></defs><rect width="860" height="560" fill="url(#sea)"/>'+waves+
+ '<g transform="translate(72 73)" opacity=".8"><circle r="35" fill="#1b5e70" stroke="#b5d3cc" stroke-width="1.3"/><circle r="29" fill="none" stroke="#9bbab6" stroke-dasharray="2 5"/><path d="M0 -29 7 -7 29 0 7 7 0 29 -7 7 -29 0 -7 -7Z" fill="#c6d1b0"/><path d="M0 -29 0 0 7 -7Z M29 0 0 0 7 7Z M0 29 0 0 -7 7Z M-29 0 0 0 -7 -7Z" fill="#e5b575"/><text y="-40" fill="#e6efd3" font-size="11" text-anchor="middle">N</text></g>'+
+ '<g transform="translate(745 440) rotate(-11)" opacity=".92"><ellipse cy="25" rx="50" ry="7" fill="#77c0c4" opacity=".3"/><path d="M-44 7Q0 24 44 5L31 23H-29Z" fill="#b57a4c" stroke="#5d5547" stroke-width="2"/><path d="M-31 13H32" stroke="#e3bf86" stroke-width="2"/><path d="M0 10V-54" stroke="#6b5141" stroke-width="3"/><path d="M-3 -51 -33 3H-3Z" fill="#fff2c5" stroke="#aead81"/><path d="M4 -43 33 3H4Z" fill="#dfc998" stroke="#aead81"/><path d="M0 -54 20 -51 0 -45Z" fill="#ea875e"/><path d="M-47 29q14 -6 29 0t29 0t29 0" stroke="#abdee1" fill="none" stroke-width="2"/></g>'+
+ '<g opacity=".8" fill="#c0d8d4"><path d="M74 420q12 -12 22 0 11 -12 22 0" fill="none" stroke="#d1e4dc" stroke-width="2"/><path d="M128 449q9 -8 15 0 7 -8 14 0" fill="none" stroke="#c4dcd4" stroke-width="1.5"/><text x="28" y="532" font-size="10" letter-spacing="2">WINDWARD WATERS</text></g>';
+}
+function renderMap(){
+ let roads=viewedRoads(), sc=viewedScore();
+ let moves=replayMode||onlineLocked()?{legal:[]}:getMoves(g,map);let candidates=chosen?moves.legal.filter(e=>e.a===chosen||e.b===chosen):moves.legal;
+ let valid=new Set(candidates.flatMap(e=>[e.a,e.b]));let scale=map.size==='large'?27/33:1;
+ let out=background()+'<g filter="url(#islandShadow)">';
+ for(let t of map.tiles){let [x,y]=tileXY(t);let cls='tile'+(valid.has(t.id)&&settings.showHints?' valid':'')+(chosen===t.id?' selected':'')+(sc.discovered.includes(t.id)?' discovered':'');
+ out+='<g class="'+cls+'" data-tile="'+t.id+'" transform="translate('+x+' '+y+') scale('+scale+')"><polygon class="land" points="'+pointsHex+'" fill="'+T[t.terrain].color+'"/><polygon points="'+pointsHex+'" fill="url(#dots)" pointer-events="none"/><g transform="translate(0 '+(t.port!==undefined||t.poi?9:0)+') scale('+(t.port!==undefined||t.poi?'.54':'.87')+')" pointer-events="none">'+art[t.terrain]+'</g></g>'}
+ out+='</g><g>';
+ for(let e of candidates)if(settings.showHints)out+=roadLine(e,chosen?'select-link':'guess');
+ for(let id of roads){let e=map.edgeMap[id];out+=roadLine(e,'route')+roadLine(e,!replayMode&&viewingState().draft.includes(id)?'route-inner draft':'route-inner')}
+ out+='</g><g pointer-events="none">';
+ for(let t of map.tiles){if(!t.poi&&t.port===undefined)continue;let [x,y]=tileXY(t);
+ if(t.poi){let found=sc.discovered.includes(t.id);out+='<g transform="translate('+x+' '+(y-7*scale)+') scale('+scale+')"><circle r="13.5" class="poi-circle" fill="'+(found?'#285b52':'#26444d')+'" stroke="'+(found?'#beffc9':P[t.poi].color)+'" stroke-width="1.8"/><g transform="scale(.72)">'+art[t.poi]+'</g><circle cx="13" cy="-10" r="7" fill="'+P[t.poi].color+'" stroke="#1c4048" stroke-width="1.3"/><text x="13" y="-7" font-size="9" font-weight="bold" text-anchor="middle" fill="#18363a">'+P[t.poi].points+'</text></g>'}
+ else {let p=PORTS[t.port];out+='<g transform="translate('+x+' '+(y-7*scale)+') scale('+scale+')"><rect x="-20" y="-12" width="40" height="21" rx="6" fill="#27444b" stroke="'+p[2]+'" stroke-width="1.6"/><text y="-3" text-anchor="middle" fill="'+p[2]+'" font-size="10" font-weight="bold">'+p[1]+'</text><text y="5.5" text-anchor="middle" fill="#f8efcf" font-size="7.5">'+p[0]+'</text></g>'}
+ }out+='</g>'; $('map').innerHTML=out;applyView();
+}
+function applyView(){$('map').setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '))}
+function resetView(){view={x:0,y:0,w:860,h:560};applyView()}
+function zoom(f,cx=view.x+view.w/2,cy=view.y+view.h/2){let next=Math.max(245,Math.min(860,view.w*f)),ratio=next/view.w;if(Math.abs(ratio-1)<.0001)return;view={x:cx-(cx-view.x)*ratio,y:cy-(cy-view.y)*ratio,w:next,h:560*next/860};clampView();applyView()}
+function clampView(){view.x=Math.min(860-view.w+60,Math.max(-60,view.x));view.y=Math.min(560-view.h+50,Math.max(-50,view.y))}
+function card(id){return '<div class="terrain-card" style="background:'+T[id].color+'">'+icon(id)+'<span>'+T[id].name+'</span></div>'}
+function render(){
+ let roads=viewedRoads(), owner=viewed(), s=owner.state;
+ let sc=viewedScore(), m=getMoves(g,map);
+ $('islandName').textContent=g.size==='large'?'큰 바람섬':'작은 바람섬';
+ $('roundLabel').textContent=replayMode?'기록 '+replayIndex+'/'+g.history.length:g.round+' / '+g.rounds+' 라운드 · '+Math.min(g.turn+1,g.deck.length/2)+'턴';
+ $('progressBar').style.width=100*(g.turn+(g.round-1)*g.deck.length/2)/(g.rounds*g.deck.length/2)+'%';
+ $('resultsBtn').classList.toggle('hide',g.phase!=='finished'||replayMode);
+ let c=replayMode?(replayIndex?g.history[replayIndex-1].cards:[]):g.phase==='play'?currentCards(g):g.prev;
+ let sig=c.join(',');if($('cards').dataset.sig!==sig){$('cards').dataset.sig=sig;$('cards').innerHTML=c.map(card).join('<b class="plus">+</b>')}
+ $('remaining').textContent='남은 카드 '+(g.phase==='play'?Math.max(0,g.deck.length-(g.turn+1)*2):0)+'장';
+ $('previous').textContent=g.prev.length?'직전: '+g.prev.map(x=>T[x].name).join(' · '):'첫 카드 조합';
+ $('scoreOwner').textContent=owner.id==='me'?'내 탐험 점수':owner.name+' 탐험 점수';$('score').textContent=sc.total;
+ $('mission').innerHTML=(sc.contract?'<span class="check">✓ 달성</span> · ':'')+P[g.mission[0]].name+' ↔ '+P[g.mission[1]].name+' 연결 <strong>+6점</strong>';
+ $('portProgress').innerHTML='<div class="item"><span>항구 연결</span><strong>'+sc.pairCount+' / '+map.ports.length/2+'</strong></div>';
+ $('discoveryProgress').innerHTML='<div class="item"><span>명소 발견</span><strong>'+sc.discovered.length+' / '+map.pois.length+'</strong></div><div class="item"><span>다음 추가 도로</span><span>'+ (3-sc.discovered.length%3)+'곳 발견</span></div>';
+ $('deckSummary').textContent='현재 카드 제외 '+(g.phase==='play'?Math.max(0,g.deck.length-(g.turn+1)*2):0)+'장 · 라운드당 '+g.deck.length/2+'턴';
+ $('roadSummary').textContent=replayMode?'다시보기 도로 '+roads.length+'개':'확정 도로 '+s.committed.length+'개 · 현재 도로 '+s.draft.length+'개';
+ $('moveLabel').textContent=replayMode?'다시보기':g.phase!=='play'?'탐험 정산':m.kind==='bonus'?'추가 도로 '+m.bonus+'개':m.kind==='done'?'도로 건설 완료':'기본 도로 1개';
+ $('actionStatus').textContent=replayMode?'':g.phase==='play'?' · '+m.legal.length+'개 연결 가능':'';
+ $('hintText').textContent=replayMode?'이전 턴의 지도입니다.':g.phase==='finished'?owner.name+'의 최종 지도 · 아래 참가자를 눌러 비교':g.phase==='round'?'라운드 종료':m.kind==='done'?'도로가 준비됐습니다. 턴 완료를 누르세요.':!m.legal.length?'연결 가능한 도로가 없습니다. 턴을 완료하세요.':chosen?'인접한 강조 칸을 선택하세요.':m.kind==='bonus'?'지형 제한 없는 추가 도로를 연결하세요.':'강조된 지형에서 첫 번째 칸을 선택하세요.';
+ $('undoBtn').disabled=replayMode||!g.draft.length||g.phase!=='play';$('clearBtn').disabled=replayMode||(!chosen&&!g.draft.length)||g.phase!=='play';$('doneBtn').disabled=replayMode||g.phase!=='play';$('doneBtn').textContent='턴 완료';if(onlineActive()&&g.phase==='play'&&onlineLocked()){$('undoBtn').disabled=$('clearBtn').disabled=$('doneBtn').disabled=true;$('moveLabel').textContent=net.snapshot.me.ready?'제출 완료':!net.connected?'연결 복구 중':'처리 중';$('hintText').textContent=net.snapshot.me.ready?'다른 참가자가 턴을 완료하면 자동으로 진행됩니다.':!net.connected?'서버를 다시 연결하는 중입니다.':'서버가 요청을 확인하고 있습니다.';$('actionStatus').textContent='';$('doneBtn').textContent=net.snapshot.me.ready?'완료됨':'대기 중';}
+ renderMap();renderPlayers();updateTimer();save()
+}
+function updateTimer(){if(!g)return;if(g.phase==='round')$('roundCountdown').textContent='다음 라운드까지 '+Math.max(0,Math.ceil((roundDeadline-Date.now())/1000))+'초 · 지금 시작하기도 가능';$('timerLabel').textContent=deadline&&g.phase==='play'?Math.max(0,Math.ceil((deadline-Date.now())/1000))+'초 남음':g.phase==='play'?'시간 제한 없음':'탐험 정산';}
+function commit(id){if(onlineActive()){if(onlineLocked())return;chosen=null;netAction('road',{edge:id},'도로 연결 성공');return}let old=getScore(map,allRoads(g),g.mission,g.record);if(!addRoad(g,map,id)){notify('이 도로는 지금 연결할 수 없습니다.');return}chosen=null;let now=getScore(map,allRoads(g),g.mission,g.record);render();let more=now.total-old.total;notify(more?'발견 성공! +'+more+'점':'도로 연결 성공',true)}
+function clickTile(id){
+ if(replayMode||g.phase!=='play'||onlineLocked())return;let m=getMoves(g,map),legal=m.legal;
+ if(chosen===id){chosen=null;render();return}
+ if(chosen){let e=edgeId(chosen,id);if(legal.some(x=>x.id===e)){commit(e);return}}
+ if(legal.some(e=>e.a===id||e.b===id)){chosen=id;render();return}
+ chosen=null;render();notify(m.kind==='done'?'현재 턴 도로를 완료했습니다.':'연결 가능한 칸을 선택하세요.')
+}
+function mapPoint(x,y){let p=$('map').createSVGPoint();p.x=x;p.y=y;return p.matrixTransform($('map').getScreenCTM().inverse())}
+function distSegment(p,x1,y1,x2,y2){let dx=x2-x1,dy=y2-y1,k=Math.max(0,Math.min(1,((p.x-x1)*dx+(p.y-y1)*dy)/(dx*dx+dy*dy)));return {dist:Math.hypot(p.x-x1-k*dx,p.y-y1-k*dy),k}}
+function handleTap(clientX,clientY){
+ if(replayMode||g.phase!=='play'||onlineLocked())return;let p=mapPoint(clientX,clientY),scale=map.size==='large'?27/33:1;
+ // Road hit zone is restricted to the middle section so tile centers never trigger undo.
+ if(!chosen){let best=null;for(let id of g.draft){let e=map.edgeMap[id],a=tileXY(map.index[e.a]),b=tileXY(map.index[e.b]),d=distSegment(p,...a,...b);if(d.k>.32&&d.k<.68&&d.dist<9*scale&&(!best||d.dist<best.dist))best={id,dist:d.dist}}
+ if(best){if(onlineActive())netAction('undo',{edge:best.id},'도로를 취소했습니다.');else{undoRoad(g,best.id);render();notify('현재 도로와 이후 추가 도로를 취소했습니다.')}return}}
+ let closest=map.tiles.map(t=>{let [x,y]=tileXY(t);return {t,d:Math.hypot(p.x-x,p.y-y)}}).sort((a,b)=>a.d-b.d)[0];
+ if(closest&&closest.d<30*scale)clickTile(closest.t.id);else{chosen=null;render()}
+}
+let touches=new Map(),dragged=false,start=null,gesture=null;
+const svg=$('map');
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===1){start={x:e.clientX,y:e.clientY};dragged=false;gesture=null}else{dragged=true;let a=[...touches.values()];gesture={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx:(a[0].x+a[1].x)/2,cy:(a[0].y+a[1].y)/2}}});
+svg.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;let prev=touches.get(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(touches.size===2){let a=[...touches.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;if(gesture&&d>0){let old=mapPoint(gesture.cx,gesture.cy),now=mapPoint(cx,cy);view.x-=now.x-old.x;view.y-=now.y-old.y;applyView();let p=mapPoint(cx,cy);zoom(gesture.d/d,p.x,p.y)}gesture={d,cx,cy};dragged=true}
+ else if(touches.size===1&&start){if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>7)dragged=true;if(dragged&&view.w<860){let a=mapPoint(prev.x,prev.y),b=mapPoint(e.clientX,e.clientY);view.x+=a.x-b.x;view.y+=a.y-b.y;clampView();applyView()}}});
+function release(e,cancel=false){if(!touches.has(e.pointerId))return;touches.delete(e.pointerId);if(!touches.size){if(!dragged&&!cancel)handleTap(e.clientX,e.clientY);start=null;gesture=null;dragged=false}}
+svg.addEventListener('pointerup',e=>release(e));svg.addEventListener('pointercancel',e=>release(e,true));svg.addEventListener('wheel',e=>{e.preventDefault();let p=mapPoint(e.clientX,e.clientY);zoom(e.deltaY<0?.85:1.17,p.x,p.y)},{passive:false});
+function openDialog(id){let d=$(id);if(!d.open)d.showModal()}
+function endTurn(){if(g.phase!=='play'||replayMode)return;if(onlineActive()){if(!onlineLocked())netAction('ready',{},'턴 제출 완료');return}cancelBots();chosen=null;finishMatchTurn(g,map);setTimer();render();if(g.phase!=='play')showPhase();else scheduleBots()}
+function showPhase(){
+ if(!onlineActive()){$('nextRound').disabled=false;$('nextRound').textContent='다음 라운드'}
+ let sc=getScore(map,g.committed,g.mission,g.record);
+ if(g.phase==='round'){$('roundTitle').textContent=g.round+'라운드 완료';$('roundText').textContent='이번 라운드의 탐험 기록 보너스 +'+sc.discovered.length+'점이 반영됐습니다.';$('roundScore').textContent=sc.total+'점';$('roundDetails').innerHTML=scoreRows(sc);openDialog('roundDialog')}
+ else if(g.phase==='finished'){
+ let ranked=onlineActive()?net.snapshot.rank.map(x=>{let p=participants().find(q=>q.id===x.id);return {...p,rank:x.rank,score:getScore(map,p.state.committed,p.state.mission,p.state.record)}}):rankMatch(g,map),mine=ranked.find(p=>p.id==='me');
+ $('resultScore').textContent=participants().length>1?mine.rank+'위 · '+sc.total+'점':sc.total+'점';
+ $('rankList').innerHTML=ranked.map(p=>'<div class="rank-row '+(p.rank===1?'winner':'')+'"><span class="rank-num">'+p.rank+'위</span><div>'+p.avatar+' '+p.name+'<small>'+(p.level?'AI '+LEVELS[p.level]:'플레이어')+' · 명소 '+p.score.discovered.length+'곳</small></div><strong>'+p.score.total+'점</strong></div>').join('');
+ $('resultSelect').innerHTML=playerOptions();$('resultSelect').value=viewPlayer;renderResultDetail();openDialog('resultDialog')
+ }
+}
+function renderResultDetail(){
+ let p=participants().find(x=>x.id===$('resultSelect').value)||participants()[0],s=p.state,sc=getScore(map,s.committed,s.mission,s.record);
+ $('resultDetails').innerHTML=scoreRows(sc);
+ let method=p.level==='easy'?'일부 후보 도로에서 단기 연결을 우선합니다.':p.level==='normal'?'후보 도로의 목표까지 거리와 예상 점수를 함께 평가합니다.':'모든 합법 도로의 목표 연결 거리와 추가 발견 가치를 평가합니다.';
+ $('strategyText').textContent=p.level?LEVELS[p.level]+' 전략: '+method+' 실제 결과: 명소 '+sc.discovered.length+'곳, 항구 '+sc.pairCount+'쌍, 도로 '+s.committed.length+'개.':'';
+}
+$('resultSelect').onchange=renderResultDetail;
+function nextMatchRound(){if(onlineActive()){if(!net.snapshot.me.ready&&!net.busy&&net.connected)netAction('roundReady',{},'라운드 준비 완료');return}if(advanceMatchRound(g)){$('roundDialog').close();setTimer();render();scheduleBots()}}
+$('nextRound').onclick=nextMatchRound;
+$('doneBtn').onclick=()=>{let m=getMoves(g,map);if(m.legal.length&&(!g.draft.length||m.kind==='bonus')){if(!confirm('아직 연결 가능한 도로가 있습니다. 이대로 턴을 완료할까요?'))return}endTurn()};$('undoBtn').onclick=()=>{chosen=null;if(onlineActive()){netAction('undo',{},'도로를 취소했습니다.');return}if(undoRoad(g))notify('마지막 도로를 취소했습니다.');render()};
+$('clearBtn').onclick=()=>{chosen=null;if(onlineActive()){netAction('clear',{},'선택을 초기화했습니다.');return}g.draft=[];render()};
+$('zoomIn').onclick=()=>zoom(.8);$('zoomOut').onclick=()=>zoom(1.25);$('resetView').onclick=resetView;
+$('resultsBtn').onclick=showPhase;$('rulesBtn').onclick=()=>openDialog('rulesDialog');$('newBtn').onclick=()=>{if(replayMode){replayStop();replayMode=false;$('replayDialog').close();render()}if(onlineActive())openOnline();else openNew()};$('settingsBtn').onclick=()=>openDialog('settingsDialog');
+$('scoreBtn').onclick=()=>{$('scoreDetails').innerHTML=scoreRows(viewedScore());openDialog('scoreDialog')};
+$('deckBtn').onclick=()=>{let rest=g.phase==='play'?g.deck.slice((g.turn+1)*2):[];$('deckDetails').innerHTML=[...TERRAINS,'wild'].map(x=>'<div class="item"><span>'+T[x].name+'</span><strong>'+(onlineActive()?net.snapshot.counts[x]:rest.filter(y=>y===x).length)+'장</strong></div>').join('');openDialog('deckDialog')};
+for(let k of ['sound','vibration','showHints']){$(k).checked=settings[k];$(k).onchange=()=>{settings[k]=$(k).checked;render()}};
+for(let b of document.querySelectorAll('[data-close]'))b.onclick=()=>$(b.dataset.close).close();
+for(let id of ['roundDialog','resultDialog'])$(id).addEventListener('cancel',e=>{if(id==='roundDialog')e.preventDefault()});
+$('botCount').onchange=syncBotOptions;
+$('startBtn').onclick=()=>{cancelBots();let levels=Array.from({length:Number($('botCount').value)},(_,i)=>$('botLevel'+i).value);g=createMatch($('size').value,$('length').value,Number($('limit').value),Date.now()>>>0,levels);map=createMap(g.size);validateMap(map);chosen=null;replayMode=false;viewPlayer='me';$('newDialog').close();resetView();setTimer();render();scheduleBots();notify('새 탐험을 시작합니다.')};
+$('againBtn').onclick=()=>{$('resultDialog').close();if(onlineActive())openOnline();else openNew()};$('reviewBtn').onclick=()=>{let id=$('resultSelect').value;$('resultDialog').close();setViewed(id);};$('replayBtn').onclick=()=>{let id=$('resultSelect').value;$('resultDialog').close();viewPlayer=participants().some(p=>p.id===id)?id:'me';replayMode=true;replayIndex=0;$('replayRange').max=g.history.length;$('replayRange').value=0;$('replayPlayer').innerHTML=playerOptions();$('replayPlayer').value=viewPlayer;replayRender();$('replayDialog').show()};
+$('replayPlayer').onchange=()=>{setViewed($('replayPlayer').value);replayRender()};
+function replayRender(){$('replayRange').value=replayIndex;$('replayLabel').textContent=replayIndex===0?'탐험 시작':g.history[replayIndex-1].round+'라운드 · '+g.history[replayIndex-1].turn+'턴 완료 · '+(viewingState().history[replayIndex-1]?.score||0)+'점 · '+viewed().name;render()}
+function replayStop(){clearInterval(replayTimer);replayTimer=null;$('replayPlay').textContent='자동 재생'}
+$('replayRange').oninput=e=>{replayIndex=Number(e.target.value);replayRender()};$('replayPrev').onclick=()=>{replayIndex=Math.max(0,replayIndex-1);replayRender()};$('replayNext').onclick=()=>{replayIndex=Math.min(g.history.length,replayIndex+1);replayRender()};$('replayPlay').onclick=()=>{if(replayTimer){replayStop();return}if(replayIndex===g.history.length)replayIndex=0;$('replayPlay').textContent='일시정지';replayTimer=setInterval(()=>{replayIndex++;replayRender();if(replayIndex>=g.history.length)replayStop()},700)};$('replayClose').onclick=()=>{replayStop();replayMode=false;$('replayDialog').close();render();openDialog('resultDialog')};
+$('replayDialog').addEventListener('cancel',e=>{e.preventDefault();$('replayClose').click()});
+$('terrainLegend').innerHTML=TERRAINS.map(x=>'<div class="legend-entry"><span style="background:'+T[x].color+';border-radius:5px;display:flex">'+icon(x)+'</span>'+T[x].name+'</div>').join('');
+$('poiLegend').innerHTML=LANDMARKS.map(x=>'<div class="legend-entry"><span style="background:#26444d;border:1px solid '+P[x].color+';border-radius:5px;display:flex">'+icon(x)+'</span>'+P[x].name+' '+P[x].points+'</div>').join('');
+// ==== Server-authoritative network mode ====
+function onlineActive(){return !!(net.session&&net.snapshot&&net.snapshot.phase!=='lobby')}
+function onlineLocked(){return onlineActive()&&(!net.connected||net.busy||net.snapshot.me.ready)}
+function rememberSession(s){try{localStorage.setItem(SESSION,JSON.stringify(s))}catch{}}
+function savedSession(){try{let s=JSON.parse(localStorage.getItem(SESSION)||'null');return s&&/^[A-Z2-9]{6}$/.test(s.room)&&/^[a-f0-9]{48}$/.test(s.token)?s:null}catch{return null}}
+function forgetSession(){try{localStorage.removeItem(SESSION)}catch{}}
+function reqId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,13)+'-'+Math.random().toString(36).slice(2,8)}
+async function api(url,{method='GET',data,session,timeout=7000}={}){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),timeout);
+ try{const res=await fetch(url,{method,headers:{...(data?{'Content-Type':'application/json'}:{}),...(session?{Authorization:'Bearer '+session.token}:{})},body:data?JSON.stringify(data):undefined,signal:ac.signal,cache:'no-store'});
+ const out=await res.json();if(!res.ok){const e=new Error(out.error||'요청에 실패했습니다.');e.status=res.status;e.snapshot=out.snapshot;throw e}return out
+ }finally{clearTimeout(t)}
+}
+function netStatus(){let el=$('networkStatus');el.textContent=net.session?(net.connected?'방 '+net.session.room:'연결 복구 중'):'로컬';el.classList.toggle('offline',!!net.session&&!net.connected)}
+function closeIf(id){if($(id).open)$(id).close()}
+function applySnapshot(s){
+ if(!net.session||s.code!==net.session.room)return;
+ const prev=net.snapshot;
+ if(prev&&s.version<prev.version)return; // late polling cannot revert a newer turn
+ net.connected=true;net.offset=s.serverNow-Date.now();net.snapshot=s;netStatus();
+ if(s.phase==='lobby'){showLobby();return}
+ let wasOnline=prev&&prev.phase!=='lobby',stampChanged=!prev||prev.stamp!==s.stamp;
+ if(!wasOnline){cancelBots();replayStop();replayMode=false;viewPlayer='me';chosen=null;closeIf('newDialog');closeIf('resultDialog');closeIf('roundDialog');closeIf('replayDialog');closeIf('onlineDialog');closeIf('netConfigDialog');closeIf('lobbyDialog');}
+ let own=s.players.find(p=>p.id==='me');
+ if(!own?.state)throw Error('서버 상태에 내 지도가 없습니다.');
+ if(!wasOnline||!map||map.size!==own.state.size){map=createMap(own.state.size);validateMap(map);resetView()}
+ g=own.state;
+ if(stampChanged){chosen=null;if(s.phase!=='finished'){viewPlayer='me';replayMode=false;replayStop()}if(s.phase!=='round')closeIf('roundDialog')}
+ deadline=s.phase==='play'?s.deadline-net.offset:0;
+ roundDeadline=s.phase==='round'?s.deadline-net.offset:0;
+ if(!prev||s.version!==prev.version||!wasOnline){render();if(s.phase!=='play'&&stampChanged)showPhase()}
+ else {renderPlayers();updateTimer();if(g.phase==='play'){ // recover buttons on a successful heartbeat
+  if(!net.busy&&!s.me.ready&&$('doneBtn').disabled)render()
+ }}
+ if(s.phase==='round'){$('nextRound').disabled=s.me.ready||net.busy;$('nextRound').textContent=s.me.ready?'다른 참가자 대기 중':'다음 라운드 준비';}
+}
+function showLobby(){
+ const s=net.snapshot;if(!s||s.phase!=='lobby')return;
+ closeIf('onlineDialog');if(!$('netConfigDialog').open)openDialog('lobbyDialog');
+ $('lobbyCode').textContent=s.code;
+ let c=s.config, n=s.players.length+c.levels.length;
+ $('lobbyConfig').textContent=(c.size==='large'?'큰 바람섬':'작은 바람섬')+' · '+(c.length==='long'?'긴 탐험':'기본 탐험')+' · '+c.limit+'초 · '+(c.public?'공개방':'비공개방')+' · '+n+'/4명';
+ $('lobbyRoster').innerHTML=s.players.map(p=>'<div class="net-row"><span><strong>'+p.name+(p.id==='me'?' (나)':'')+(p.host?' · 방장':'')+'</strong><small>'+(!p.connected?'연결 끊김':'접속 중')+'</small></span><span class="'+(p.ready?'state-ok':'')+'">'+(p.ready?'준비 완료':'준비 중')+'</span></div>').join('')+c.levels.map((l,i)=>'<div class="net-row"><span>AI '+BOT_INFO[i].name+'<small>'+LEVELS[l]+'</small></span><span class="state-ok">자동 준비</span></div>').join('');
+ $('lobbyReady').textContent=s.me.ready?'준비 취소':'준비 완료';$('lobbyReady').disabled=net.busy||!net.connected;
+ $('lobbyStart').classList.toggle('hide',!s.host);$('lobbyEdit').classList.toggle('hide',!s.host);
+ $('lobbyStart').disabled=net.busy||!net.connected||n<2||s.players.some(p=>!p.ready||!p.connected);
+ $('lobbyEdit').disabled=net.busy||!net.connected;$('lobbyLeave').disabled=net.busy;
+}
+function attachSession(t,s){
+ net.epoch++;net.session={room:s.code,token:t};net.snapshot=null;net.connected=true;net.busy=false;rememberSession(net.session);applySnapshot(s)
+}
+function switchLocal(forget=false){
+ net.epoch++;net.session=null;net.snapshot=null;net.connected=false;net.busy=false;if(forget)forgetSession();
+ closeIf('lobbyDialog');closeIf('onlineDialog');closeIf('netConfigDialog');closeIf('roundDialog');closeIf('resultDialog');closeIf('replayDialog');cancelBots();replayStop();replayMode=false;chosen=null;viewPlayer='me';restore();resetView();render();netStatus();if(g.phase!=='play')showPhase();else scheduleBots()
+}
+async function pollNetwork(){
+ if(!net.session||net.polling||net.busy)return;
+ let session=net.session,epoch=net.epoch;net.polling=true;
+ try{const data=await api('/api/state?room='+encodeURIComponent(session.room),{session});if(epoch===net.epoch)applySnapshot(data.snapshot)}
+ catch(e){if(epoch!==net.epoch)return;if(e.status===401||e.status===404){switchLocal(true);notify('방이 만료되었거나 입장 정보가 변경됐습니다.');return}net.connected=false;netStatus();if(onlineActive())render();else if(net.snapshot)showLobby()}
+ finally{net.polling=false}
+}
+async function netAction(action,extra={},message=''){
+ if(!net.session||!net.snapshot||net.busy)return false;
+ if(!net.connected){notify('서버 연결이 끊겼습니다. 잠시 후 다시 시도하세요.');return false}
+ const session=net.session,epoch=net.epoch,s=net.snapshot;
+ net.busy=true;
+ $('lobbyError').textContent='';if(onlineActive())render();else showLobby();
+ let data={room:session.room,stamp:s.stamp,revision:s.me.revision,requestId:reqId(),action,...extra};
+ try{
+  let result;
+  try{result=await api('/api/action',{method:'POST',data,session})}catch(e){if(e.status)throw e;result=await api('/api/action',{method:'POST',data,session})}
+  if(epoch!==net.epoch)return false;
+  if(result.left){switchLocal(true);notify('대기실에서 나왔습니다.');return true}
+  applySnapshot(result.snapshot);if(message)notify(message,true);return true
+ }catch(e){if(epoch!==net.epoch)return false;if(e.snapshot)applySnapshot(e.snapshot);if(e.status===401||e.status===404){switchLocal(true);notify('방에 다시 입장하세요.');return false}if(!e.status)net.connected=false;notify(e.status?e.message:'서버 응답이 없습니다. 재연결 후 상태를 확인합니다.');if(net.snapshot?.phase==='lobby')$('lobbyError').textContent=e.message;return false
+ }finally{if(epoch===net.epoch){net.busy=false;netStatus();if(onlineActive()){render();if(g.phase==='round'){$('nextRound').disabled=net.snapshot.me.ready||!net.connected;$('nextRound').textContent=net.snapshot.me.ready?'다른 참가자 대기 중':'다음 라운드 준비'}}else if(net.snapshot)showLobby()}}
+}
+async function refreshRooms(){
+ try{const x=await api('/api/rooms');$('publicRooms').innerHTML=x.rooms.length?x.rooms.map(r=>'<div class="net-row"><span><strong>'+r.name+'의 방</strong><small>'+r.code+' · '+(r.humans+r.bots)+'/4명 · '+r.limit+'초</small></span><button data-code="'+r.code+'">선택</button></div>').join(''):'<div class="room-list-empty">현재 입장 가능한 공개방이 없습니다.</div>';for(let b of $('publicRooms').querySelectorAll('[data-code]'))b.onclick=()=>{$('netCode').value=b.dataset.code}}
+ catch{$('publicRooms').textContent='서버에 연결하지 못했습니다.'}
+}
+function openOnline(){
+ if(net.session&&net.snapshot?.phase==='lobby'){showLobby();return}
+ const active=onlineActive();$('onlineEntry').classList.toggle('hide',active);$('netActive').classList.toggle('hide',!active);$('onlineInfo').textContent=active?'현재 방 '+net.session.room+' · '+(net.connected?'연결됨':'연결 복구 중'):'친구와 같은 서버에 접속해 방 번호로 함께 플레이하세요.';$('netResume').disabled=!savedSession();$('netError').textContent='';openDialog('onlineDialog');if(!active)refreshRooms()
+}
+let editingConfig=false;
+function syncNetAi(){let n=Number($('netAiCount').value);for(let i=0;i<3;i++)$('netAiRow'+i).classList.toggle('hide',i>=n);$('netAiOptions').classList.toggle('hide',n===0)}
+function openNetConfig(edit){
+ editingConfig=edit;$('netConfTitle').textContent=edit?'방 설정 변경':'새 방 만들기';$('netConfSave').textContent=edit?'설정 저장':'방 만들기';$('netConfError').textContent='';
+ if(edit){let c=net.snapshot.config;$('netSize').value=c.size;$('netLength').value=c.length;$('netLimit').value=String(c.limit);$('netAiCount').value=String(c.levels.length);$('netPublic').checked=c.public;c.levels.forEach((x,i)=>$('netAiLevel'+i).value=x)}
+ syncNetAi();openDialog('netConfigDialog')
+}
+function netConfig(){return {size:$('netSize').value,length:$('netLength').value,limit:Number($('netLimit').value),levels:Array.from({length:Number($('netAiCount').value)},(_,i)=>$('netAiLevel'+i).value),public:$('netPublic').checked}}
+function getName(){return $('netName').value.trim()||'탐험가'}
+async function enterOnline(mode){
+ if(net.busy)return;net.busy=true;$('netError').textContent='';$('netConfError').textContent='';
+ try{let data=mode==='create'?{name:getName(),config:netConfig()}:{name:getName(),code:$('netCode').value.trim().toUpperCase()};const out=await api('/api/'+mode,{method:'POST',data});closeIf('netConfigDialog');closeIf('onlineDialog');cancelBots();attachSession(out.token,out.snapshot);notify('방에 입장했습니다.')}
+ catch(e){$('netError').textContent=e.status?e.message:'서버에 연결할 수 없습니다.';$('netConfError').textContent=$('netError').textContent;}
+ finally{net.busy=false;if(net.snapshot?.phase==='lobby')showLobby()}
+}
+async function resumeOnline(){
+ let s=savedSession();if(!s||net.busy)return;
+ net.busy=true;try{let data=await api('/api/state?room='+encodeURIComponent(s.room),{session:s});closeIf('onlineDialog');attachSession(s.token,data.snapshot);notify('이전 방에 복귀했습니다.')}
+ catch(e){if(e.status===401||e.status===404)forgetSession();$('netError').textContent=e.status?e.message:'서버에 연결할 수 없습니다.';notify($('netError').textContent)}
+ finally{net.busy=false;if(net.snapshot?.phase==='lobby')showLobby();else if(onlineActive())render()}
+}
+$('onlineBtn').onclick=openOnline;
+$('netCreate').onclick=()=>openNetConfig(false);$('netJoin').onclick=()=>enterOnline('join');$('netRefresh').onclick=refreshRooms;$('netResume').onclick=resumeOnline;
+$('netCloseActive').onclick=()=>closeIf('onlineDialog');$('netDisconnect').onclick=()=>{if(confirm('로컬 연습으로 전환할까요? 온라인 방은 계속 진행됩니다.'))switchLocal(false)};
+$('netAiCount').onchange=syncNetAi;$('netConfSave').onclick=async()=>{if(editingConfig){if(await netAction('configure',{config:netConfig()},'방 설정을 변경했습니다.'))closeIf('netConfigDialog')}else enterOnline('create')};
+$('lobbyReady').onclick=()=>netAction('lobbyReady',{ready:!net.snapshot.me.ready});
+$('lobbyStart').onclick=()=>netAction('start');$('lobbyEdit').onclick=()=>openNetConfig(true);$('lobbyLeave').onclick=()=>{if(confirm('대기실에서 나갈까요?'))netAction('leave')};
+$('copyInvite').onclick=async()=>{const url=location.origin+'/?room='+net.session.room;try{await navigator.clipboard.writeText(url);notify('초대 링크를 복사했습니다.')}catch{window.prompt('친구에게 보낼 초대 링크',url)}};
+$('lobbyDialog').addEventListener('cancel',e=>e.preventDefault());
+restore();$('size').value=g.size;$('length').value=g.length;$('limit').value=String(g.limit);render();if(g.phase!=='play')showPhase();else scheduleBots();syncBotOptions();timerTick=setInterval(()=>{updateTimer();if(net.session)return;if(deadline&&g.phase==='play'&&Date.now()>=deadline){notify('시간 종료 · 현재 도로를 확정합니다.');endTurn()}else if(roundDeadline&&g.phase==='round'&&Date.now()>=roundDeadline)nextMatchRound()},250);
+setInterval(pollNetwork,750);netStatus();try{const invite=new URLSearchParams(location.search).get('room');if(invite){$('netCode').value=invite.toUpperCase().slice(0,6);openOnline()}else if(savedSession())resumeOnline()}catch{}
+</script>
+</body></html>

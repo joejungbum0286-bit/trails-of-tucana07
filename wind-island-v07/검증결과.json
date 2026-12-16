@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "httpRequests": 563,
+  "fourHumanTurns": 32,
+  "humanRoadActions": 130,
+  "privateSnapshotsVerified": 138,
+  "mixedAI": true,
+  "mixedTurns": 60,
+  "aiLinksVerified": 194,
+  "deadlineRecovery": true,
+  "roundDeadlineRecovery": true,
+  "restartRecovery": true,
+  "hostHandover": true
+}
